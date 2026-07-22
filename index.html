@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IA Creator Lab — la formation complète pour créer, faire grandir et monétiser une influenceuse IA sur Fanvue. Méthode 100 % synthétique, conforme AI Act.">
+<title>IA CREATOR LAB — La Formation Influenceur·se IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0A0B14;--bg2:#141031;--bg3:#0B1D2E;
+  --glass:rgba(255,255,255,.10);
+  --glass2:rgba(255,255,255,.16);
+  --stroke:rgba(255,255,255,.22);
+  --stroke2:rgba(255,255,255,.38);
+  --text:#F2F3FA;--muted:#A6ABC4;
+  --cyan:#3DF5EE;--rose:#FF3D67;--lime:#BDF554;--gold:#FFD166;
+  --r:22px;--r2:16px;
+  --blur:blur(34px) saturate(210%) brightness(1.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg1);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;line-height:1.65;min-height:100vh;
+  overflow-x:hidden;
+}
+::selection{background:var(--rose);color:#fff}
+a{color:var(--cyan)}
+
+/* ---------- AURORA BACKGROUND ---------- */
+.bgfx{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1100px 700px at 85% -10%,#2A1B54 0%,transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,#0E2A3F 0%,transparent 55%),
+  radial-gradient(1000px 800px at 60% 110%,#2B0E1E 0%,transparent 55%),
+  var(--bg1)}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.7;z-index:-1;will-change:transform;pointer-events:none}
+.b1{width:460px;height:460px;background:rgba(61,245,238,.24);top:-120px;left:-80px;animation:drift1 26s ease-in-out infinite alternate}
+.b2{width:560px;height:560px;background:rgba(255,61,103,.22);bottom:-180px;right:-120px;animation:drift2 32s ease-in-out infinite alternate}
+.b3{width:380px;height:380px;background:rgba(140,90,255,.24);top:40%;left:55%;animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(70px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-90px,-60px) scale(.94)}}
+
+/* ---------- GLASS PRIMITIVE ---------- */
+.glasscard,aside,.xpbox,.node,.step,.checkzone,.quiz,.badge,.toast,.rescard,.dlcard,.reslinks{
+  background:var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--stroke);
+  box-shadow:0 16px 50px rgba(0,0,0,.45), inset 0 1.5px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.06);
+}
+
+/* ---------- LAYOUT ---------- */
+.app{display:grid;grid-template-columns:304px 1fr;min-height:100vh}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+
+/* ---------- SIDEBAR ---------- */
+aside{
+  border-right:1px solid var(--stroke);border-top:none;border-bottom:none;border-left:none;
+  padding:26px 20px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--stroke) transparent;border-radius:0;
+}
+@media(max-width:900px){
+  aside{position:fixed;left:0;top:0;width:min(322px,86vw);transform:translateX(-105%);transition:transform .3s ease;z-index:60}
+  aside.open{transform:translateX(0)}
+}
+.logo{font-family:'Unbounded';font-weight:900;font-size:19px;letter-spacing:.5px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--rose);box-shadow:-5px 0 0 -1px var(--cyan);flex:none}
+.tagline{font-size:12.5px;color:var(--muted);margin-bottom:22px}
+
+.xpbox{border-radius:var(--r2);padding:15px 16px;margin-bottom:22px}
+.xprow{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.xprow b{font-family:'Unbounded';font-weight:700;font-size:15px;color:var(--lime)}
+.levelname{color:var(--gold);font-weight:700}
+.bar{height:9px;background:rgba(0,0,0,.4);border-radius:99px;margin-top:9px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--rose));border-radius:99px;transition:width .5s ease;box-shadow:0 0 14px rgba(61,245,238,.6)}
+.barlabel{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+nav .navmod{
+  display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;cursor:pointer;
+  font-size:14px;color:var(--muted);border:1px solid transparent;transition:all .15s ease;margin-bottom:4px;
+}
+nav .navmod:hover{background:var(--glass2);color:var(--text)}
+nav .navmod.active{background:var(--glass2);border-color:var(--stroke);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+nav .navmod .ico{font-size:17px;width:24px;text-align:center;flex:none}
+nav .navmod .nm{flex:1;line-height:1.3}
+nav .navmod .st{width:20px;height:20px;border-radius:50%;border:2px solid var(--stroke);flex:none;display:grid;place-items:center;font-size:11px;transition:all .2s}
+nav .navmod.done .st{background:var(--lime);border-color:var(--lime);color:#0b0c10;font-weight:700}
+nav .navmod.done .st::before{content:"✓"}
+.sidefoot{margin-top:24px;padding-top:16px;border-top:1px solid var(--stroke);font-size:11.5px;color:var(--muted)}
+
+/* ---------- BURGER ---------- */
+.burger{display:none;position:fixed;top:14px;left:14px;z-index:70;background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--stroke);color:var(--text);border-radius:12px;padding:9px 13px;font-family:'Space Grotesk';font-size:14px;cursor:pointer}
+@media(max-width:900px){.burger{display:block}}
+.overlay{display:none;position:fixed;inset:0;background:rgba(5,6,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:50}
+.overlay.show{display:block}
+
+/* ---------- MAIN ---------- */
+main{padding:0 0 90px}
+.wrap{max-width:880px;margin:0 auto;padding:0 26px}
+@media(max-width:900px){.wrap{padding:0 18px}}
+
+/* ---------- HERO ---------- */
+.hero{padding:64px 0 30px}
+.eyebrow{font-family:'JetBrains Mono';font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+h1.big{font-family:'Unbounded';font-weight:900;font-size:clamp(28px,4.5vw,46px);line-height:1.14;margin-bottom:18px;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+h1.big .rose{color:var(--rose)}h1.big .cy{color:var(--cyan)}
+.lead{font-size:17.5px;color:var(--muted);max-width:660px}
+.herobtns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{font-family:'Space Grotesk';font-weight:700;font-size:15px;padding:13px 22px;border-radius:14px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn-rose{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),var(--rose);color:#fff;box-shadow:0 8px 28px rgba(255,61,103,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-rose:hover{box-shadow:0 10px 36px rgba(255,61,103,.55)}
+.btn-ghost{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--text);border-color:var(--stroke)}
+.btn-ghost:hover{border-color:var(--stroke2);background:var(--glass2)}
+
+/* ---------- PIPELINE ---------- */
+.pipeline{margin:44px 0 10px}
+.pipetitle,.shelf h3,.hub h3{font-family:'JetBrains Mono';font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px}
+@media(max-width:700px){.nodes{grid-template-columns:1fr;gap:20px}}
+.node{border-radius:var(--r);padding:17px;cursor:pointer;position:relative;transition:all .2s ease}
+.node:hover{transform:translateY(-4px);border-color:rgba(61,245,238,.55);box-shadow:0 16px 44px rgba(61,245,238,.14),inset 0 1px 0 rgba(255,255,255,.18)}
+.node.ndone{border-color:rgba(189,245,84,.55)}
+.node .nport{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);border:2px solid var(--bg1);top:50%;transform:translateY(-50%);box-shadow:0 0 10px rgba(61,245,238,.7)}
+.node .in{left:-6px}.node .out{right:-6px;background:var(--rose);box-shadow:0 0 10px rgba(255,61,103,.7)}
+.node .ntop{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.node .nnum{font-family:'JetBrains Mono';font-size:11px;color:#062020;background:var(--cyan);border-radius:7px;padding:2px 7px;font-weight:600}
+.node.ndone .nnum{background:var(--lime);color:#141b06}
+.node .nico{font-size:18px}
+.node .ntitle{font-weight:700;font-size:14.5px;line-height:1.3}
+.node .ndesc{font-size:12.5px;color:var(--muted);line-height:1.5}
+.node .nbadge{position:absolute;top:-11px;right:12px;font-size:15px;filter:grayscale(1) opacity(.35);transition:all .3s}
+.node.ndone .nbadge{filter:none;transform:scale(1.15)}
+
+/* ---------- HUB (ressources + fichiers) ---------- */
+.hub{margin:48px 0 0}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.rescard{border-radius:var(--r2);padding:14px 16px;text-decoration:none;color:var(--text);display:block;transition:all .18s ease}
+.rescard:hover{transform:translateY(-3px);border-color:var(--stroke2);background:var(--glass2)}
+.rescard .rt{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:3px}
+.rescard .ru{font-family:'JetBrains Mono';font-size:11px;color:var(--cyan);word-break:break-all}
+.rescard .rd{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dlcard{border-radius:var(--r2);padding:16px;transition:all .18s ease}
+.dlcard:hover{border-color:rgba(255,209,102,.5);background:var(--glass2)}
+.dlcard .dt{font-weight:700;font-size:14.5px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.dlcard .dd{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.dlbtn{width:100%;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 50%),rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.4);color:var(--gold);font-family:'Space Grotesk';font-weight:700;font-size:13.5px;padding:10px;border-radius:11px;cursor:pointer;transition:all .15s}
+.dlbtn:hover{background:rgba(255,209,102,.22)}
+
+/* ---------- MODULE VIEW ---------- */
+.modview{display:none;animation:fadein .35s ease}
+.modview.show{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modhead{padding:52px 0 8px}
+.modhead .crumb{font-family:'JetBrains Mono';font-size:12px;color:var(--muted);margin-bottom:12px;cursor:pointer}
+.modhead .crumb:hover{color:var(--cyan)}
+.modhead h2{font-family:'Unbounded';font-weight:700;font-size:clamp(21px,3vw,30px);line-height:1.2;display:flex;gap:12px;align-items:flex-start}
+.modhead .promise{color:var(--muted);margin-top:12px;font-size:16px;max-width:700px}
+
+.steps{counter-reset:step;margin-top:34px}
+.step{border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.stephead{display:flex;align-items:center;gap:14px;padding:17px 20px;cursor:pointer;user-select:none}
+.stephead:hover{background:var(--glass2)}
+.stepnum{counter-increment:step;flex:none;width:34px;height:34px;border-radius:11px;background:rgba(0,0,0,.3);border:1px solid var(--stroke);display:grid;place-items:center;font-family:'JetBrains Mono';font-size:13px;font-weight:600;color:var(--cyan)}
+.stepnum::before{content:counter(step,decimal-leading-zero)}
+.steptitle{flex:1;font-weight:700;font-size:15.5px}
+.chev{color:var(--muted);transition:transform .25s;font-size:13px}
+.step.open .chev{transform:rotate(90deg)}
+.stepbody{display:none;padding:4px 22px 24px;border-top:1px solid var(--stroke)}
+.step.open .stepbody{display:block}
+.stepbody p{margin:14px 0;color:#d8dbe8;font-size:15px}
+.stepbody ul,.stepbody ol{margin:12px 0 12px 22px;color:#d8dbe8;font-size:15px}
+.stepbody li{margin:7px 0}
+.stepbody b{color:var(--text)}
+.stepbody h4{margin:20px 0 4px;font-size:15px;color:var(--cyan);font-weight:700}
+
+.co{border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14.5px;border:1px solid;line-height:1.6;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.co b{display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-family:'JetBrains Mono'}
+.co-tip{background:rgba(61,245,238,.07);border-color:rgba(61,245,238,.4)}
+.co-tip b{color:var(--cyan)}
+.co-warn{background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.45)}
+.co-warn b{color:var(--gold)}
+.co-law{background:rgba(255,61,103,.08);border-color:rgba(255,61,103,.5)}
+.co-law b{color:var(--rose)}
+
+.codeblock{position:relative;background:rgba(0,0,0,.38);border:1px solid var(--stroke);border-radius:13px;margin:14px 0;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.codeblock pre{padding:15px 16px;font-family:'JetBrains Mono';font-size:13px;color:#c9f7f5;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.copybtn{position:absolute;top:8px;right:8px;background:var(--glass2);border:1px solid var(--stroke);color:var(--muted);font-size:11.5px;font-family:'Space Grotesk';padding:5px 10px;border-radius:9px;cursor:pointer}
+.copybtn:hover{color:var(--cyan);border-color:var(--cyan)}
+
+table.settings{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+table.settings th{text-align:left;font-family:'JetBrains Mono';font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--stroke)}
+table.settings td{padding:9px 10px;border-bottom:1px solid var(--stroke);color:#d8dbe8}
+table.settings td:last-child{font-family:'JetBrains Mono';font-size:13px;color:var(--cyan)}
+
+.checkzone{border-radius:var(--r);padding:22px;margin-top:28px}
+.checkzone h3{font-family:'Unbounded';font-size:15px;font-weight:700;margin-bottom:6px}
+.checkzone .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.chk{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background .15s;font-size:14.5px;background:transparent;border:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.chk:hover{background:var(--glass2)}
+.chk .box{flex:none;width:22px;height:22px;border-radius:8px;border:2px solid var(--stroke2);margin-top:1px;display:grid;place-items:center;font-size:13px;transition:all .15s;color:transparent}
+.chk.on .box{background:var(--lime);border-color:var(--lime);color:#141b06;font-weight:700;box-shadow:0 0 12px rgba(189,245,84,.4)}
+.chk.on .txt{color:var(--muted);text-decoration:line-through}
+.chk .xp{margin-left:auto;font-family:'JetBrains Mono';font-size:11px;color:var(--lime);opacity:0;transition:opacity .2s;flex:none}
+.chk.on .xp{opacity:1}
+
+.quiz{border-radius:var(--r);padding:22px;margin-top:22px;background:linear-gradient(135deg,rgba(255,61,103,.08),rgba(61,245,238,.08)),var(--glass)}
+.quiz h3{font-family:'Unbounded';font-size:15px;margin-bottom:4px}
+.quiz .q{margin:14px 0 12px;font-weight:700;font-size:15px}
+.qopt{display:block;width:100%;text-align:left;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--stroke);color:var(--text);border-radius:12px;padding:12px 15px;margin:8px 0;font-family:'Space Grotesk';font-size:14.5px;cursor:pointer;transition:all .15s}
+.qopt:hover{border-color:var(--cyan)}
+.qopt:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.qopt.good{background:rgba(189,245,84,.16);border-color:var(--lime)}
+.qopt.bad{background:rgba(255,61,103,.14);border-color:var(--rose)}
+.qfb{margin-top:10px;font-size:14px;display:none}
+.qfb.show{display:block}
+
+.reslinks{border-radius:var(--r);padding:20px 22px;margin-top:22px}
+.reslinks h3{font-family:'JetBrains Mono';font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.reslinks a{display:inline-flex;align-items:center;gap:7px;background:var(--glass2);border:1px solid var(--stroke);border-radius:99px;padding:7px 14px;margin:0 8px 8px 0;font-size:13px;color:var(--text);text-decoration:none;transition:all .15s}
+.reslinks a:hover{border-color:var(--cyan);color:var(--cyan)}
+
+.modnav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);color:var(--text);padding:13px 22px;border-radius:16px;font-size:14.5px;z-index:100;transition:transform .35s cubic-bezier(.2,.9,.3,1.3);display:flex;align-items:center;gap:10px;max-width:92vw;text-align:center;border-color:rgba(189,245,84,.5)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.shelf{margin:44px 0 0}
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{border-radius:13px;padding:10px 15px;font-size:13.5px;display:flex;align-items:center;gap:8px;filter:grayscale(1) opacity(.4);transition:all .3s}
+.badge.won{filter:none;border-color:rgba(255,209,102,.6);box-shadow:0 0 22px rgba(255,209,102,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.blob{display:none}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<button class="burger" id="burger">☰ Menu</button>
+<div class="overlay" id="overlay"></div>
+
+<div class="app">
+<aside id="sidebar">
+  <div class="logo"><span class="dot"></span>IA CREATOR LAB</div>
+  <div class="tagline">Crée, fais grandir et monétise ton influenceuse IA sur Fanvue — 100 % fictif, 100 % conforme.</div>
+  <div class="xpbox">
+    <div class="xprow"><span>Niveau : <span class="levelname" id="lvlname">Curieux·se</span></span><b id="xpval">0 XP</b></div>
+    <div class="bar"><i id="xpbar"></i></div>
+    <div class="barlabel" id="xplabel">Coche des actions pour gagner de l'XP</div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="sidefoot">⚠️ Ta progression vit dans cette session. Recharge la page = remise à zéro (version hébergée avec sauvegarde possible).</div>
+</aside>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="wrap">
+    <div class="hero">
+      <div class="eyebrow">// FORMATION COMPLÈTE · ÉDITION 2026</div>
+      <h1 class="big">Crée ton <span class="rose">influenceuse IA</span>.<br>Fais-la <span class="cy">exploser</span> sur TikTok.<br>Monétise. Légalement.</h1>
+      <p class="lead">9 modules, du premier pixel dans ComfyUI jusqu'au premier abonné Fanvue — funnel aligné sur les guidelines officielles Fanvue, méthode 100 % dataset synthétique, conformité AI Act. Avance à ton rythme, dans l'ordre que tu veux.</p>
+      <div class="herobtns">
+        <button class="btn btn-rose" onclick="openMod(0)">🚀 Commencer le Module 1</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('pipe').scrollIntoView({behavior:'smooth'})">Voir le pipeline</button>
+      </div>
+    </div>
+
+    <div class="pipeline" id="pipe">
+      <div class="pipetitle">// TON WORKFLOW D'APPRENTISSAGE — CLIQUE SUR UN NODE</div>
+      <div class="nodes" id="nodes"></div>
+    </div>
+
+    <div class="hub">
+      <h3>// 📥 TES FICHIERS DE TRAVAIL — TÉLÉCHARGE & UTILISE</h3>
+      <div class="dlgrid">
+        <div class="dlcard"><div class="dt">📇 Fiche personnage (template)</div><div class="dd">Le template exact du Module 1 : identité, backstory, niche, voix éditoriale. À remplir avant de générer.</div><button class="dlbtn" onclick="dl('fiche')">Télécharger .md</button></div>
+        <div class="dlcard"><div class="dt">🗓️ Calendrier défi 30 jours</div><div class="dd">30 idées de carrousels prêtes (hook + format + CTA), importable dans Excel/Notion.</div><button class="dlbtn" onclick="dl('cal')">Télécharger .csv</button></div>
+        <div class="dlcard"><div class="dt">⚖️ Checklist légale 2026</div><div class="dd">AI Act art. 50, mention "Images virtuelles", Fanvue, micro-entreprise, DAC7 — la checklist à signer.</div><button class="dlbtn" onclick="dl('legal')">Télécharger .md</button></div>
+        <div class="dlcard"><div class="dt">⚙️ Pack réglages & prompts</div><div class="dd">Prompts anti-IA, négatifs, réglages FluxGym, strengths LoRA — tout le technique en un fichier.</div><button class="dlbtn" onclick="dl('pack')">Télécharger .txt</button></div>
+      </div>
+    </div>
+
+    <div class="hub">
+      <h3>// 🔗 LA BOÎTE À OUTILS OFFICIELLE</h3>
+      <div class="resgrid">
+        <a class="rescard" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener"><div class="rt">🧩 ComfyUI</div><div class="ru">github.com</div><div class="rd">Ton atelier de génération</div></a>
+        <a class="rescard" href="https://www.runpod.io" target="_blank" rel="noopener"><div class="rt">☁️ RunPod</div><div class="ru">runpod.io</div><div class="rd">GPU cloud à la seconde</div></a>
+        <a class="rescard" href="https://civitai.com" target="_blank" rel="noopener"><div class="rt">🎨 Civitai</div><div class="ru">civitai.com</div><div class="rd">La bibliothèque de LoRA</div></a>
+        <a class="rescard" href="https://github.com/cocktailpeanut/fluxgym" target="_blank" rel="noopener"><div class="rt">🏋️ FluxGym</div><div class="ru">github.com</div><div class="rd">Entraîner ton LoRA perso</div></a>
+        <a class="rescard" href="https://app.klingai.com" target="_blank" rel="noopener"><div class="rt">🎬 Kling AI</div><div class="ru">klingai.com</div><div class="rd">Image → vidéo réaliste</div></a>
+        <a class="rescard" href="https://www.capcut.com" target="_blank" rel="noopener"><div class="rt">✂️ CapCut</div><div class="ru">capcut.com</div><div class="rd">Montage anti-flag</div></a>
+        <a class="rescard" href="https://www.fanvue.com" target="_blank" rel="noopener"><div class="rt">💸 Fanvue</div><div class="ru">fanvue.com</div><div class="rd">Ta plateforme de monétisation</div></a>
+        <a class="rescard" href="https://help.fanvue.com/en/collections/7951079-become-an-ai-creator-on-fanvue" target="_blank" rel="noopener"><div class="rt">📚 Fanvue AI Hub</div><div class="ru">help.fanvue.com</div><div class="rd">Guides officiels créateur IA</div></a>
+        <a class="rescard" href="https://legal.fanvue.com/community-guidelines" target="_blank" rel="noopener"><div class="rt">⚖️ Guidelines Fanvue</div><div class="ru">legal.fanvue.com</div><div class="rd">Les règles officielles</div></a>
+        <a class="rescard" href="https://artificialintelligenceact.eu" target="_blank" rel="noopener"><div class="rt">🇪🇺 AI Act Explorer</div><div class="ru">artificialintelligenceact.eu</div><div class="rd">Le texte article par article</div></a>
+        <a class="rescard" href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener"><div class="rt">🇫🇷 Légifrance</div><div class="ru">legifrance.gouv.fr</div><div class="rd">Loi influenceurs & art. 226-8</div></a>
+        <a class="rescard" href="https://autoentrepreneur.urssaf.fr" target="_blank" rel="noopener"><div class="rt">🧾 URSSAF</div><div class="ru">autoentrepreneur.urssaf.fr</div><div class="rd">Créer ta micro-entreprise</div></a>
+      </div>
+    </div>
+
+    <div class="shelf">
+      <h3>// TES BADGES</h3>
+      <div class="badges" id="badges"></div>
+    </div>
+  </section>
+
+  <!-- MODULE VIEW -->
+  <section id="modview" class="modview wrap">
+    <div class="modhead">
+      <div class="crumb" onclick="goHome()">← Retour au pipeline</div>
+      <h2 id="mtitle"></h2>
+      <p class="promise" id="mpromise"></p>
+    </div>
+    <div class="steps" id="msteps"></div>
+    <div class="checkzone" id="mcheckzone"></div>
+    <div class="quiz" id="mquiz"></div>
+    <div class="reslinks" id="mlinks"></div>
+    <div class="modnav">
+      <button class="btn btn-ghost" id="prevbtn">← Module précédent</button>
+      <button class="btn btn-rose" id="nextbtn">Module suivant →</button>
+    </div>
+  </section>
+</main>
+</div>
+
+<div class="toast" id="toast">🎉 <span id="toastmsg"></span></div>
+
+<script>
+/* ================= DATA ================= */
+const cb=(t)=>`<div class="codeblock"><button class="copybtn" onclick="copyIt(this)">Copier</button><pre>${t}</pre></div>`;
+
+const MODS=[
+/* ---------- MODULE 1 ---------- */
+{ico:"🧬",badge:"🧬 Architecte du Perso",short:"Créer le personnage",
+title:"Créer ton modèle : le personnage",
+promise:"À la fin de ce module, tu as une fiche d'identité complète + tes 10 premières images de référence ultra-réalistes, générées avec un visage 100 % fictif.",
+steps:[
+{t:"Choisis ton moteur d'images (2026)",b:`
+<p>Le photoréalisme en 2026, c'est <b>FLUX</b> qui domine. Tu démarres sur ce que tu maîtrises, tu montes en gamme ensuite.</p>
+<table class="settings"><tr><th>Modèle</th><th>Pour qui</th><th>Verdict</th></tr>
+<tr><td><b>Flux Dev / Compact</b></td><td>Ton pipeline actuel dans ComfyUI</td><td>PARFAIT POUR DÉMARRER</td></tr>
+<tr><td><b>FLUX.2</b> (nov. 2025)</td><td>Réalisme max, 4 MP, lumière physique</td><td>UPGRADE QUAND PRÊT</td></tr>
+<tr><td><b>FLUX.2 Klein</b></td><td>Licence Apache 2.0, rapide sur GPU perso</td><td>OPTION LOCALE</td></tr>
+<tr><td><b>SDXL / Juggernaut</b></td><td>Écosystème LoRA géant</td><td>ALTERNATIVE SOLIDE</td></tr></table>
+<div class="co co-tip"><b>💡 Astuce budget</b>RunPod facture à la seconde : RTX 4090 dès ~0,34 $/h en Community Cloud. Tu allumes, tu génères, tu éteins. Jamais de pod qui tourne pour rien.</div>`},
+{t:"Construis la fiche d'identité (avant de générer !)",b:`
+<p>L'erreur n°1 des débutants : générer des jolies images sans identité. <b>Les gens suivent des vies, pas des pixels.</b> Aitana López (~3 000-10 000 €/mois) est construite comme un vrai personnage de série.</p>
+<h4>Ta fiche doit contenir :</h4>
+<ul><li><b>Prénom + âge</b> — obligatoirement adulte, 21+ à l'apparence (règle non négociable, voir Module 8)</li>
+<li><b>Ville, métier, niche</b> — fitness, gaming, lifestyle, mode, voyage… choisis UNE niche qui attire les marques</li>
+<li><b>3 traits de personnalité</b> + sa façon de parler (émojis ? vannes ? posée ?)</li>
+<li><b>Sa semaine type</b> — où elle va, ce qu'elle fait : c'est ta matière à contenu</li></ul>
+<div class="co co-warn"><b>⚠️ Règle d'or</b>Le personnage est 100 % FICTIF. Aucune ressemblance voulue avec une personne réelle. C'est ce qui te protège pénalement ET ce qui rend ton projet vendable.</div>`},
+{t:"Tue l'effet IA : le kit anti-plastique",b:`
+<p>Flux sort une peau trop lisse par défaut. Voici la recette complète pour un rendu "photo iPhone crédible" :</p>
+<h4>1. Le prompt casse-IA (à mettre en début de prompt positif)</h4>
+${cb("amateur photo, shot on iphone, direct flash photography, slight overexposure, imperfect skin, visible skin pores, subtle skin blemishes, film grain")}
+<h4>2. Le négatif anti-filtre</h4>
+${cb("smooth skin, poreless, waxy skin, glossy, plastic, overprocessed, HDR, perfect symmetry, beauty filter, instagram filter")}
+<h4>3. Les réglages</h4>
+<table class="settings"><tr><th>Paramètre</th><th>Valeur</th></tr>
+<tr><td>LoRA réalisme (UltraRealPhoto)</td><td>0.8 → 0.95</td></tr>
+<tr><td>CFG / guidance</td><td>1.8 – 2.0</td></tr>
+<tr><td>Steps</td><td>30</td></tr>
+<tr><td>Hires fix 2e passe (denoise)</td><td>0.4</td></tr></table>
+<div class="co co-tip"><b>💡 Le vrai secret</b>C'est la 2e passe (hires fix) qui fait passer de "un peu IA" à "indétectable". Génération → réinjection dans un 2e KSampler à denoise 0.4 avec la LoRA = couche de micro-détails réels.</div>`},
+{t:"Verrouille le visage : seed fixe",b:`
+<p>Un influenceur = UN visage. Si le visage change, l'audience décroche instantanément.</p>
+<ul><li>Passe le seed en <b>fixed</b> dès que tu tiens un visage que tu adores</li>
+<li>Note ce seed comme un mot de passe — c'est l'ADN de ton personnage</li>
+<li>Génère tes 10 premières images de référence : face, profil, 3/4, sourire, sérieux</li></ul>
+<p>Ces 10 images sont la fondation de tout le reste : le dataset (Module 3), l'entraînement (Module 4), la vidéo (Module 5).</p>`}
+],
+check:["J'ai choisi mon modèle de génération","Ma fiche personnage est écrite (1 page)","Mon prompt anti-IA est testé et validé","Mon seed est verrouillé et noté","J'ai 10 images de référence du visage"],
+quiz:{q:"Quel réglage fait le plus la différence pour tuer l'effet 'peau plastique' de Flux ?",
+opts:["Monter le CFG à 7 pour plus de précision","LoRA réalisme + CFG bas (1.8-2) + hires fix denoise 0.4","Générer en 4K directement","Ajouter 'ultra realistic 8K' au prompt"],a:1,
+fb:"Exact ! CFG bas = moins 'parfait', LoRA réalisme = texture de peau, hires fix = micro-détails. Le combo gagnant. Les mots '8K ultra realistic' ne servent à rien sur Flux."}},
+
+/* ---------- MODULE 2 ---------- */
+{ico:"🧩",badge:"🧩 Maître des LoRA",short:"Comprendre les LoRA",
+title:"Le LoRA, expliqué simplement",
+promise:"Tu comprends enfin ce que tu branches dans tes workflows — et tu sais empiler plusieurs LoRA sans tout casser.",
+steps:[
+{t:"C'est quoi un LoRA ? (version humaine)",b:`
+<p><b>LoRA = Low-Rank Adaptation.</b> Imagine que Flux est un photographe génial mais généraliste. Un LoRA, c'est une petite formation express (un fichier de 10 à 500 Mo) qui lui apprend UNE spécialité — sans réapprendre tout son métier.</p>
+<ul><li>Un LoRA <b>réalisme</b> lui apprend "photographie comme un iPhone, pas comme un studio"</li>
+<li>Un LoRA <b>personnage</b> lui apprend "voici LE visage à reproduire à chaque fois"</li></ul>
+<div class="co co-warn"><b>⚠️ Compatibilité</b>Un LoRA entraîné sur Flux ne marche QUE sur Flux. Un LoRA SDXL ne marche que sur SDXL. Vérifie toujours le "Base Model" avant de télécharger.</div>`},
+{t:"Les 2 familles que tu vas utiliser",b:`
+<table class="settings"><tr><th>Type</th><th>Rôle</th><th>Exemple</th></tr>
+<tr><td><b>LoRA réalisme</b></td><td>Texture, grain, imperfections globales</td><td>UltraRealPhoto (ton pipeline)</td></tr>
+<tr><td><b>LoRA personnage</b></td><td>Grave UN visage précis, reproductible à 98 %</td><td>Celui que TU vas entraîner (Module 4)</td></tr></table>
+<p>Où les trouver : <b>Civitai</b> (la référence), Hugging Face, Tensor.art. Filtre toujours : Type = LoRA, Base Model = Flux.1 D, tri = Most Downloaded.</p>`},
+{t:"Empiler les LoRA comme un pro",b:`
+<p>Tu peux brancher plusieurs LoRA en chaîne dans ComfyUI (un node Load LoRA après l'autre). L'ordre de base :</p>
+${cb("Checkpoint Flux\n  → Load LoRA #1 : personnage (strength 0.9)\n  → Load LoRA #2 : réalisme (strength 0.8)\n  → KSampler")}
+<ul><li>Si le visage se déforme → baisse le LoRA réalisme à 0.7</li>
+<li>Si le visage n'est pas assez fidèle → monte le LoRA personnage à 1.0</li>
+<li>Change UN réglage à la fois, compare, note ce qui marche</li></ul>
+<div class="co co-tip"><b>💡 Trigger words</b>Beaucoup de LoRA s'activent avec un mot-clé dans le prompt (ex. "amateur photo"). Va toujours lire la section "trigger words" sur la page Civitai du LoRA.</div>`}
+],
+check:["Je sais expliquer un LoRA à un ami en 30 secondes","J'ai 2 LoRA réalisme compatibles Flux téléchargés","J'ai testé un empilage de 2 LoRA","J'ai noté mes strengths optimales dans un doc"],
+quiz:{q:"Ton visage se déforme quand tu empiles LoRA personnage + LoRA réalisme. Premier réflexe ?",
+opts:["Supprimer le LoRA personnage","Baisser la strength du LoRA réalisme (ex. 0.95 → 0.7)","Monter le CFG à 5","Changer de checkpoint"],a:1,
+fb:"Oui ! Le LoRA réalisme trop fort 'écrase' les traits appris par le LoRA personnage. On baisse sa strength en premier, un cran à la fois."}},
+
+/* ---------- MODULE 3 ---------- */
+{ico:"📸",badge:"📸 Dataset Propre",short:"Le dataset (méthode propre)",
+title:"Constituer ton dataset — la méthode 100 % propre",
+promise:"Tu produis 20-30 images d'entraînement de TON personnage fictif, captionnées et prêtes pour FluxGym — sans jamais toucher au visage d'une personne réelle.",
+steps:[
+{t:"Le principe : ton IA s'entraîne sur… ton IA",b:`
+<p>La seule méthode enseignée ici : <b>l'auto-génération</b>. Tu utilises ton seed fixe + tes workflows pour produire les images d'entraînement de ton propre personnage.</p>
+<ul><li><b>Seed fixe</b> = même visage à chaque génération</li>
+<li><b>Variations</b> = tu changes poses, angles (face, profil, 3/4, dos), décors, éclairages, expressions, tenues</li>
+<li><b>Outils de cohérence</b> : PuLID Flux II (verrouille l'identité depuis une référence), ControlNet OpenPose (pilote les poses), workflows "Consistent Character"</li></ul>
+<p>Objectif : <b>20 à 30 images</b> nettes et variées. C'est le sweet spot pour un LoRA de personnage.</p>`},
+{t:"🚫 La ligne rouge (et pourquoi elle te protège)",b:`
+<div class="co co-law"><b>🚨 Interdit — et enseigné comme tel</b>Entraîner un modèle sur des images ou vidéos de personnes réelles récupérées en ligne = deepfake non consenti. En France (loi SREN, art. 226-8 Code pénal) : jusqu'à 2 ans de prison et 45 000 € d'amende pour diffusion en ligne. Version à caractère sexuel (art. 226-8-1) : jusqu'à 3 ans et 75 000 €. Plus le RGPD sur les données biométriques.</div>
+<p>Ce n'est pas juste une contrainte : c'est TON avantage. Les formations concurrentes qui enseignent le face swap de vraies personnes vendent une bombe à retardement juridique. Toi, ton personnage t'appartient à 100 %.</p>
+<h4>Et 4K Tokkit alors ?</h4>
+<p>4K Tokkit (téléchargeur TikTok) a UN usage légitime dans ce business : la <b>veille concurrentielle</b>.</p>
+<ul><li>✅ Télécharger les contenus des comptes IA concurrents pour <b>analyser</b> : hooks, structures de carrousels, formats qui percent, fréquence de publication</li>
+<li>❌ Republier leur contenu, le réutiliser, ou entraîner quoi que ce soit sur des visages réels</li></ul>
+<p>Tu étudies le jeu des autres. Tu joues avec tes propres cartes.</p>`},
+{t:"Sélection + captioning : la qualité avant tout",b:`
+<p><b>Une seule image floue peut pourrir tout ton entraînement.</b> Règle : mieux vaut une image de moins qu'une mauvaise de plus.</p>
+<h4>Checklist de tri par image :</h4>
+<ul><li>Visage net, bien éclairé, sans artefact (mains bizarres, yeux étranges → poubelle)</li>
+<li>Sujet clairement visible, idéalement cadré carré 1024×1024</li>
+<li>Variété : pas deux fois le même angle + le même décor</li></ul>
+<h4>Captioning</h4>
+<p>Dans FluxGym, le bouton <b>"Add AI captions with Florence-2"</b> décrit chaque image automatiquement. Ensuite :</p>
+<ul><li>Ajoute ton <b>trigger word unique</b> en début de chaque caption (ex. <b>lea_model</b>)</li>
+<li>Relis et précise : expression, position, tenue, décor, angle de caméra</li></ul>
+${cb("lea_model, young adult woman, waist-up shot, black hair, soft smile,\nwearing beige sweater, sitting in a cafe, natural window light, looking at camera")}`}
+],
+check:["J'ai généré 30-40 images variées de MON personnage","J'ai trié pour garder les 20-30 meilleures","Chaque caption commence par mon trigger word","ZÉRO image de personne réelle dans mon dataset","J'ai compris les risques pénaux du deepfake (art. 226-8)"],
+quiz:{q:"Quel est le SEUL usage légitime de 4K Tokkit dans ce business ?",
+opts:["Télécharger le compte d'une influenceuse pour entraîner mon LoRA","Récupérer des vidéos à republier sur mon compte","La veille concurrentielle : analyser hooks, formats et tendances des concurrents","Extraire des visages pour du face swap"],a:2,
+fb:"Exactement. Analyser = OK. Réutiliser, republier ou entraîner sur des visages réels = deepfake non consenti, jusqu'à 2 ans / 45 000 € (art. 226-8). Ta méthode dataset synthétique te protège."}},
+
+/* ---------- MODULE 4 ---------- */
+{ico:"⚙️",badge:"⚙️ Entraîneur Certifié",short:"Entraîner le LoRA",
+title:"Entraîner ton LoRA de personnage",
+promise:"Ton LoRA personnel sort du four : le visage de ton personnage est reproductible à ~98 %, dans n'importe quelle pose, n'importe quel décor.",
+steps:[
+{t:"FluxGym : le setup en 10 minutes",b:`
+<p>FluxGym = l'interface qui combine AI-Toolkit (simplicité) + Kohya (puissance). Tourne dès 12 Go de VRAM.</p>
+<ol><li><b>Sur RunPod</b> : cherche le template "FluxGym" prêt à l'emploi → Deploy → ouvre l'interface web</li>
+<li><b>En local</b> : installation en 1 clic via Pinokio ou Stability Matrix</li>
+<li>Uploade tes 20-30 images captionnées (Module 3)</li>
+<li>Nomme ton LoRA + renseigne ton trigger word</li></ol>`},
+{t:"Les réglages qui marchent (copie-les)",b:`
+<table class="settings"><tr><th>Paramètre</th><th>Valeur (dataset 15-25 img)</th></tr>
+<tr><td>Base model</td><td>flux-dev</td></tr>
+<tr><td>Repeat trains per image</td><td>10</td></tr>
+<tr><td>Max train epochs</td><td>12</td></tr>
+<tr><td>Save every N epochs</td><td>2</td></tr>
+<tr><td>Learning rate</td><td>1e-4</td></tr>
+<tr><td>Rank / Alpha</td><td>16 / 16 (ou 32/32 si + de détail)</td></tr></table>
+<p><b>Variante VRAM limitée</b> : repeats 5, epochs 8.</p>
+<div class="co co-tip"><b>💡 Coût réel</b>Sur RunPod A40 (~0,44 $/h), une session d'entraînement de 3-5 h ≈ 1,5-2 €. Oui, ton personnage coûte moins cher qu'un kebab.</div>`},
+{t:"Teste tes epochs comme un scientifique",b:`
+<p>FluxGym sauvegarde un checkpoint tous les 2 epochs. <b>Le dernier n'est pas toujours le meilleur</b> (risque d'overfitting).</p>
+<ol><li>Récupère les checkpoints epoch 4, 6, 8, 10, 12</li>
+<li>Dans ComfyUI, génère la MÊME image (même seed, même prompt) avec chacun</li>
+<li>Compare en grille : fidélité du visage VS flexibilité des poses</li>
+<li>Garde le meilleur compromis — souvent epoch 8-10</li></ol>`},
+{t:"SOS : les 3 pannes classiques",b:`
+<table class="settings"><tr><th>Symptôme</th><th>Diagnostic</th><th>Fix</th></tr>
+<tr><td>Visage figé, toujours la même pose</td><td>Overfitting</td><td>Moins d'epochs/repeats, + de variété dataset</td></tr>
+<tr><td>Visage qui dérive entre générations</td><td>LoRA trop faible</td><td>Strength 0.9-1.0 + PuLID en renfort</td></tr>
+<tr><td>Style qui change (tout devient "peinture")</td><td>Model pollution</td><td>Captions plus précises, PuLID Flux II</td></tr></table>
+<p>Et si un visage dérive sur UNE image précise → passe de correction <b>ReActor</b> (face swap depuis ta référence… synthétique, évidemment).</p>`}
+],
+check:["FluxGym est installé et lancé","L'entraînement est terminé sans erreur","J'ai comparé au moins 4 epochs en grille","J'ai choisi et sauvegardé mon meilleur checkpoint","Mon perso est reproductible dans 5 décors différents"],
+quiz:{q:"Ton LoRA sort ton personnage TOUJOURS dans la même pose, impossible de la faire bouger. C'est…",
+opts:["Normal, un LoRA fait ça","De l'overfitting : trop d'epochs ou dataset pas assez varié","Un bug de ComfyUI","Le CFG trop bas"],a:1,
+fb:"Overfitting classique ! Le modèle a appris tes images par cœur au lieu d'apprendre le CONCEPT du visage. Remède : moins d'epochs (teste les checkpoints intermédiaires) et plus de variété dans le dataset."}},
+
+/* ---------- MODULE 5 ---------- */
+{ico:"🎬",badge:"🎬 Réalisateur·rice",short:"Produire le contenu",
+title:"Production : de l'image à la vidéo",
+promise:"Tu sors une semaine complète de contenu (carrousels + vidéos animées avec lip-sync) en une seule session de production.",
+steps:[
+{t:"Anime ton personnage : les 3 outils 2026",b:`
+<table class="settings"><tr><th>Outil</th><th>Force</th><th>Prix</th></tr>
+<tr><td><b>Kling</b></td><td>Image→vidéo, cohérence personnage, physique réaliste</td><td>10 $/mois (660 crédits), un clip 5s ≈ 10 crédits</td></tr>
+<tr><td><b>Wan 2.2 Animate</b></td><td>Motion transfer open-source, gratuit en local</td><td>0 € (ton GPU)</td></tr>
+<tr><td><b>InfiniteTalk</b></td><td>Lip-sync longue durée (jusqu'à 10 min)</td><td>Open-source</td></tr></table>
+<div class="co co-tip"><b>💡 Secret des gros comptes</b>Les vidéos "live" ultra-réalistes ne sont PAS du temps réel : c'est du motion transfer pré-rendu. Une vidéo source de mouvement + ton personnage = illusion parfaite.</div>`},
+{t:"Lip-sync qui ne bave pas",b:`
+<p>Pour faire parler ton personnage avec InfiniteTalk :</p>
+<ul><li>Garde le <b>visage grand dans le cadre</b> (plan poitrine max)</li>
+<li>Rends des <b>segments courts</b> (9 s + 7 s) plutôt qu'un bloc long → évite le ghosting</li>
+<li>L'entrée <b>vidéo-à-vidéo</b> stabilise mieux l'identité que l'image seule</li></ul>`},
+{t:"Le montage anti-flag TikTok",b:`
+<p>TikTok flague les vidéos IA brutes pour "non-originalité". La routine CapCut qui règle ça :</p>
+<ol><li>Import dans <b>CapCut</b> (jamais d'upload direct du fichier généré)</li>
+<li><b>Crop léger</b> (2-5 %) + micro-changement de vitesse (0.95x ou 1.05x)</li>
+<li>Ajoute un <b>son tendance</b> depuis la bibliothèque TikTok</li>
+<li>Sous-titres auto (85 % des gens regardent sans le son)</li>
+<li>Active le <b>label "Contenu généré par IA"</b> à la publication — obligatoire ET protecteur (Module 8)</li></ol>`},
+{t:"Le batching : produis comme une usine",b:`
+<p>La règle des créateurs qui tiennent dans la durée : <b>on ne crée jamais au jour le jour.</b></p>
+<ul><li>1 session GPU (2-3 h) = 30-50 images validées</li>
+<li>1 session vidéo = 5-8 clips Kling/Wan</li>
+<li>1 session montage = 7 jours de posts programmés</li></ul>
+<p>Ton objectif de rythme : <b>3-5 carrousels + 2-3 vidéos par semaine</b> (le mix exact arrive au Module 6).</p>`}
+],
+check:["J'ai animé ma première image en vidéo","J'ai testé un lip-sync sur un segment court","Ma routine CapCut anti-flag est en place","Le label IA est activé sur mes publications","J'ai un batch d'une semaine de contenu prêt"],
+quiz:{q:"Ta vidéo Kling se fait flaguer 'non-originalité' par TikTok. La bonne routine ?",
+opts:["Reposter la même en espérant","CapCut : crop + vitesse + son tendance + sous-titres + label IA","Supprimer le compte et recommencer","Payer de la pub pour forcer la diffusion"],a:1,
+fb:"C'est ça. Le passage par CapCut avec modifications réelles (crop, vitesse, son, subs) + le label IA transforme un fichier 'brut généré' en contenu édité conforme."}},
+
+/* ---------- MODULE 6 ---------- */
+{ico:"📱",badge:"📱 Hacker d'Algo",short:"TikTok : carrousels & défis",
+title:"TikTok : le système carrousels + défis",
+promise:"Tu maîtrises l'algorithme 2026 et tu lances ta première série-défi de carrousels — la machine à saves qui fait grossir un compte.",
+steps:[
+{t:"L'algo 2026 : ce qui compte VRAIMENT",b:`
+<p>Hiérarchie des signaux, du plus fort au plus faible :</p>
+<ol><li><b>Complétion & watch time</b> — le % de contenu consommé</li>
+<li><b>Shares</b> — surtout les partages en DM (pondérés ~3× plus qu'un like)</li>
+<li><b>Saves</b> — signal d'intention "je reviendrai"</li>
+<li><b>Commentaires</b> — la profondeur compte plus que le volume</li>
+<li>Likes — sympa, mais faible</li></ol>
+<p>Chaque post passe une <b>phase de test</b> : petit panel d'utilisateurs → si les signaux sont bons dans les premières heures, l'algo élargit. <b>96 % de la portée se joue dans les 10 premiers jours.</b></p>
+<div class="co co-tip"><b>💡 Hashtags 2026</b>Le trafic hashtags a bondi de +114 %. 3-5 hashtags de niche bien choisis > 15 hashtags génériques.</div>`},
+{t:"Le carrousel : la machine à signaux",b:`
+<p>Le format Photo Mode (jusqu'à 35 images, 1080×1920) est ton arme secrète :</p>
+<ul><li>Étude Fanpage Karma (698 000 posts, 2025) : engagement des carrousels <b>+81 %</b> vs autres formats sur TikTok</li>
+<li><b>1,8× plus de saves</b> que les vidéos courtes</li>
+<li>La mécanique : <b>chaque swipe = un signal de dwell-time.</b> Un carrousel de 10 slides vu en entier = 10 signaux. Une vidéo = 1.</li></ul>
+<h4>Anatomie du carrousel parfait (5-10 slides)</h4>
+<ol><li><b>Slide 1 = le hook</b> : visage face caméra + texte contrasté qui stoppe le scroll</li>
+<li>Slides 2-8 : UNE idée par slide, texte court, visuel fort</li>
+<li><b>Dernière slide = CTA</b> : "Sauvegarde pour plus tard" / "Suis pour le jour 2"</li></ol>`},
+{t:"Le système DÉFI : la série qui compose",b:`
+<p>Le concept qui fait exploser les comptes : publier en <b>série-défi</b>. Pourquoi ça marche :</p>
+<ul><li>Chaque épisode ramène l'audience → visites de profil → l'algo adore</li>
+<li>Le format "à suivre" génère follows + notifications</li>
+<li>Les épisodes se boostent entre eux : un ép. 7 qui perce fait remonter les ép. 1-6</li></ul>
+<h4>4 formats de série à copier</h4>
+<ul><li>🗓️ <b>"Jour X/30"</b> — le défi classique (ex. "30 jours pour transformer ma routine")</li>
+<li>🏆 <b>Classements</b> — "Top 7 des…" (1 item par slide, le n°1 en dernier)</li>
+<li>🔄 <b>Avant/Après</b> — transformation en 2 slides + coulisses</li>
+<li>📖 <b>Storytelling</b> — une mini-histoire par carrousel, cliffhanger en dernière slide</li></ul>
+<h4>Ton tableau de bord</h4>
+<p>Surveille le <b>swipe-through rate</b> : si 80 % voient la slide 1 mais 30 % la slide 5 → tes slides 2-3 sont faibles, réécris-les.</p>`},
+{t:"Cadence & multi-plateforme",b:`
+<ul><li><b>Rythme</b> : 3-5 carrousels/semaine + 2-3 vidéos. La régularité nourrit l'algo.</li>
+<li><b>Mix</b> : les vidéos font la portée brute (5× plus de vues en moyenne), les carrousels font l'engagement profond (saves/shares) qui muscle le compte.</li>
+<li><b>Recyclage</b> : chaque carrousel TikTok → Instagram (carrousel) → Threads (thread). 1 production, 3 diffusions.</li></ul>`}
+],
+check:["Je connais la hiérarchie des signaux par cœur","Ma 1re série-défi de 30 épisodes est planifiée","Mes 10 hooks de slide 1 sont écrits","Chaque carrousel finit par un CTA","Mon calendrier 30 jours est rempli"],
+quiz:{q:"Pourquoi un carrousel de 10 slides est-il si puissant pour l'algorithme ?",
+opts:["Il prend plus de place à l'écran","Chaque swipe manuel = un signal de dwell-time, donc 10 signaux au lieu d'1","TikTok paye plus pour les photos","Les carrousels échappent à la modération"],a:1,
+fb:"Voilà. Le swipe est un engagement ACTIF mesuré slide par slide. Ajoute +81 % d'engagement et 1,8× plus de saves que la vidéo, et tu comprends pourquoi c'est ta machine à grossir."}},
+
+/* ---------- MODULE 7 ---------- */
+{ico:"💸",badge:"💸 Fanvue Pro",short:"Le funnel Fanvue",
+title:"Monétisation : le funnel Fanvue officiel",
+promise:"Ton tunnel complet est monté selon le playbook de la Fanvue AI Creator Academy : trafic gratuit → profil conforme → abonnés payants → upsells DM. 100 % dans les règles officielles Fanvue.",
+steps:[
+{t:"Le funnel Fanvue, étage par étage",b:`
+${cb("TOFU — TRAFIC GRATUIT (SFW uniquement)\n  TikTok (carrousels-défis) + Instagram + X + Reddit\n        ↓\nMOFU — LE PONT\n  Lien en bio → Linktree/Beacons → bouton Fanvue\n        ↓\nBOFU — FANVUE (80 % pour toi)\n  Profil vérifié + tag IA → Abonnement 7-15 $\n        ↓\nUPSELL — LA VRAIE MARGE\n  Welcome message → DM → PPV → Tips")}
+<p>C'est exactement la structure du kit officiel de la <b>Fanvue AI Creator Academy</b> : persona → setup profil → plan de contenu 1re semaine multi-réseaux → prompts DM et contenu payant. Ton avantage : tes Modules 1-6 couvrent déjà la partie création et trafic mieux que leur starter kit.</p>
+<div class="co co-tip"><b>💡 La règle d'or du funnel</b>Les réseaux sociaux ne vendent RIEN directement. Leur seul job : amener du monde vers ta bio. La vente se passe sur Fanvue, et surtout dans les DM après l'abonnement.</div>`},
+{t:"Setup du profil Fanvue conforme (checklist officielle)",b:`
+<ol><li><b>Vérification KYC</b> : ID + selfie du gérant du compte (toi). Les comptes IA passent la même vérification que les humains — c'est ce qui rend la plateforme crédible.</li>
+<li><b>Tag IA</b> : ton compte est marqué "AI creator" dans la bio. Obligatoire, automatique, et c'est très bien : les fans qui s'abonnent savent, donc zéro remboursement conflictuel.</li>
+<li><b>Divulgation sur CHAQUE contenu</b> : watermark, légende ou note de bio "AI-Generated". Les modérateurs vérifient visuellement ET dans les métadonnées.</li>
+<li><b>Bio</b> : personnalité du personnage + ce que les fans reçoivent (fréquence, type de contenu) + le tag IA assumé.</li>
+<li><b>Welcome message automatique</b> : le message envoyé à chaque nouvel abonné. C'est là que commence l'upsell — ton premier PPV se vend dans ce message.</li></ol>`},
+{t:"Le Reasonable Person's Test : les règles qui font vivre ou mourir ton compte",b:`
+<p>Chaque contenu IA sur Fanvue passe le <b>"Reasonable Person's Test"</b>, examiné par 3 modérateurs minimum. Échec = contenu supprimé. Récidive = suspension ou ban définitif.</p>
+<h4>Ce que Fanvue interdit formellement</h4>
+<ul><li><b>Toute apparence mineure ou ambiguë</b> — et attention : le prompt ne peut PAS servir de preuve d'âge ("elle a 20 ans dans le prompt" ne vaut rien). Seul le rendu visuel compte.</li>
+<li>Aucun code juvénile même sur un perso adulte : pas de filtre "baby face", pas d'uniforme scolaire, pas d'accessoires enfantins, pas de voix infantilisée. Ces règles te protègent pénalement (UK, US, UE).</li>
+<li><b>Aucun visage de personne réelle</b> sans consentement documenté + vérification d'identité de la personne. Avec ta méthode 100 % synthétique (Module 3), tu n'as même pas ce dossier à gérer : ton perso n'existe nulle part ailleurs.</li>
+<li>Contenu volé à d'autres créateurs ou sites : interdit, responsabilité sur toi (copyright).</li></ul>
+<div class="co co-law"><b>🚨 Pourquoi ta méthode est un avantage</b>Fanvue tolère le face-swap SI la vraie personne est vérifiée et consentante. Toi, tu n'en as pas besoin : personnage né dans ton GPU = zéro consentement à documenter, zéro risque art. 226-8, zéro dépendance à un tiers. C'est l'option la plus propre ET la plus simple.</div>`},
+{t:"La machine à revenus : abonnement → DM → PPV",b:`
+<table class="settings"><tr><th>Levier</th><th>Comment</th></tr>
+<tr><td><b>Abonnement</b></td><td>7-15 $/mois au lancement. Le prix bas maximise le volume d'entrées dans les DM</td></tr>
+<tr><td><b>Welcome message + PPV</b></td><td>Chaque nouvel abonné reçoit un message perso + une première offre débloquable. C'est LE levier n°1 de revenus des comptes IA</td></tr>
+<tr><td><b>DM ladder</b></td><td>Conversation → contenu exclusif payant → offres récurrentes. Fanvue fournit des outils IA de messaging natifs</td></tr>
+<tr><td><b>Tips</b></td><td>Demandes personnalisées, objectifs de tips sur les posts</td></tr></table>
+<p><b>Plan 1re semaine</b> (méthode Academy) : publier chaque jour sur TikTok/IG/X, 2-3 posts Fanvue gratuits pour habiller le profil, 3-5 contenus premium en réserve, welcome message actif dès le jour 1.</p>
+<div class="co co-warn"><b>⚠️ Anti-fragilité</b>Fansly a banni l'IA photoréaliste du jour au lendemain mi-2025. Fanvue est LA plateforme pro-IA (325 000 créateurs, tops à 20 000 $+/mois), mais garde toujours ton audience multi-réseaux : elle t'appartient, pas la plateforme.</div>`}
+],
+check:["Mon funnel TOFU→Fanvue est schématisé","Mon compte Fanvue est vérifié avec le tag IA","La divulgation IA est sur CHAQUE contenu","Mon welcome message avec 1er PPV est écrit","Zéro code juvénile dans tout mon contenu (test des 3 modérateurs)","Mon audience existe sur au moins 3 réseaux"],
+quiz:{q:"Sur Fanvue, comment prouves-tu que ton personnage IA est adulte ?",
+opts:["En écrivant son âge dans le prompt","En le précisant dans la bio","Uniquement par le rendu visuel : le prompt ne vaut rien comme preuve, seuls des traits clairement adultes passent le test des modérateurs","En fournissant sa fiche personnage"],a:2,
+fb:"Exact — règle officielle Fanvue : le texte du prompt ne peut pas servir de preuve d'âge. Seul le visuel compte, jugé par 3+ modérateurs. D'où la règle des Modules 1 et 8 : traits adultes sans AUCUNE ambiguïté, et zéro accessoire juvénile."}},
+
+/* ---------- MODULE 8 ---------- */
+{ico:"⚖️",badge:"⚖️ Blindé·e Légalement",short:"Le légal FR/UE (obligatoire)",
+title:"Le cadre légal 2026 — ton armure",
+promise:"Tu publies et tu encaisses en étant carré : AI Act, loi influenceurs, fisc. Ce module transforme la paperasse en avantage concurrentiel.",
+steps:[
+{t:"AI Act art. 50 : le marquage obligatoire",b:`
+<div class="co co-law"><b>🚨 Date clé : 2 août 2026</b>L'article 50 de l'AI Act devient applicable et sanctionnable. Tout contenu généré/manipulé par IA doit être marqué de façon lisible par machine (watermark + métadonnées, standard C2PA) + information visible pour les deepfakes. Sanctions : jusqu'à 15 M€ ou 3 % du CA mondial.</div>
+<ul><li>Une simple ligne dans tes CGU ne suffit PAS</li>
+<li>Délai de grâce technique jusqu'au 2 déc. 2026 pour les outils déjà sur le marché — mais toi, applique tout dès maintenant</li>
+<li>Ça concerne aussi les <b>déployeurs</b> : c'est-à-dire TOI qui publies</li></ul>`},
+{t:"Loi influenceurs FR : la mention magique",b:`
+<p>Loi 2023-451, article 5 : tout contenu <b>rémunéré</b> (promo, placement) montrant un visage/silhouette générés par IA doit porter la mention :</p>
+${cb("Images virtuelles")}
+<ul><li>Claire, lisible, présente pendant TOUT le visionnage</li>
+<li>+ mention "Collaboration commerciale" pour le sponsorisé</li>
+<li>Sur TikTok : le toggle "Contenu généré par IA" est obligatoire pour les visages synthétiques — la détection C2PA est automatique et le label ne peut pas être retiré. Sanctions en 4 paliers jusqu'au ban.</li></ul>`},
+{t:"Fisc & statut : dès le PREMIER euro",b:`
+<ol><li><b>Micro-entreprise obligatoire</b> dès le 1er euro encaissé (15 jours pour te déclarer)</li>
+<li>Cotisations URSSAF : ~24,6 % en BNC / ~21,2 % en BIC sur ton chiffre d'affaires</li>
+<li><b>DAC7</b> : TikTok, Fanvue & co transmettent AUTOMATIQUEMENT tes revenus au fisc dès 2 000 € ou 30 transactions/an. Le fisc a déjà tes chiffres avant toi.</li>
+<li>Déclare le CA <b>brut</b> (avant la commission de la plateforme)</li></ol>`},
+{t:"Les 2 règles non négociables",b:`
+<div class="co co-law"><b>🚨 Règle 1 — Zéro personne réelle</b>Jamais de visage, de silhouette ou de "ressemblance inspirée" d'une personne existante. Art. 226-8 : jusqu'à 2 ans / 45 000 € (en ligne). Ton personnage est né dans ton GPU, il n'existe nulle part ailleurs.</div>
+<div class="co co-law"><b>🚨 Règle 2 — Apparence adulte, sans ambiguïté</b>Ton personnage doit être visuellement et clairement adulte (vise 21+ à l'apparence). Aucune exception, aucun "mais elle a officiellement 20 ans". C'est la règle des plateformes ET du droit pénal.</div>
+<p>Ces deux règles ne sont pas des freins : ce sont les fondations qui rendent ton business durable, vendable, et assurable.</p>`}
+],
+check:["Ma mention 'Images virtuelles' est prête pour le contenu sponsorisé","Le label IA est activé sur toutes mes plateformes","Ma micro-entreprise est déclarée","J'ai compris DAC7 (le fisc voit tout)","Mon personnage est 100 % fictif ET clairement adulte"],
+quiz:{q:"À partir de quand dois-tu déclarer une micro-entreprise ?",
+opts:["À partir de 5 000 € de revenus","Dès le premier euro encaissé","Seulement si je dépasse 30 transactions","Jamais si c'est de l'IA"],a:1,
+fb:"Dès le 1er euro, avec 15 jours pour te déclarer. Et souviens-toi : via DAC7, les plateformes envoient déjà tes chiffres au fisc dès 2 000 € ou 30 transactions. Autant être carré dès le départ."}},
+
+/* ---------- MODULE 9 ---------- */
+{ico:"🎓",badge:"🎓 Boss Final",short:"Bonus : vendre ta formation",
+title:"Bonus business : revendre ton savoir-faire",
+promise:"Tu transformes ton expertise en produit : formation packagée, prix fixé, tunnel de vente en ligne.",
+steps:[
+{t:"Le marché (et le trou dedans)",b:`
+<table class="settings"><tr><th>Concurrent</th><th>Prix</th><th>Faiblesse</th></tr>
+<tr><td>AI Influencer Academy (Whop)</td><td>47 $ one-shot</td><td>Zéro juridique</td></tr>
+<tr><td>Formations Gumroad diverses</td><td>24-99 $</td><td>Certaines enseignent le deepfake (!)</td></tr>
+<tr><td>influenceur-ia.fr</td><td>42 €/mois</td><td>Leader FR visibilité</td></tr>
+<tr><td>Formations FR premium</td><td>72-87 €/mois</td><td>Peu de méthode dataset propre</td></tr></table>
+<p><b>Le trou du marché</b> : personne ne couvre sérieusement le légal (AI Act, art. 226-8, DAC7) ni la méthode dataset 100 % synthétique. C'est TON positionnement : <b>"la seule formation alignée sur les guidelines officielles Fanvue — rentable ET conforme."</b></p>
+<div class="co co-law"><b>🚨 Attention aux mots dans ta page de vente</b>Tu PEUX écrire : "méthode alignée sur les guidelines officielles Fanvue et le playbook de la Fanvue AI Creator Academy" (c'est factuel : tu appliques leurs règles publiques). Tu ne peux PAS écrire "recommandé par Fanvue" ou "en partenariat avec Fanvue Academy" sans accord signé : pratique commerciale trompeuse (art. L121-2 Code conso — jusqu'à 2 ans et 300 000 €). Si tu veux le vrai badge, candidate à leur programme partenaires/affiliés et affiche-le seulement une fois obtenu.</div>`},
+{t:"Fixe ton prix (psychologie incluse)",b:`
+<ul><li>Paliers standards : 47 € / 97 € / <b>297 €</b> / 497 € / 997 €</li>
+<li>Zone recommandée pour une formation complète : <b>297 € en offre fondateur → 497 € ensuite</b></li>
+<li>OU modèle récurrent : communauté à 42-49 €/mois (mises à jour = justification parfaite, l'IA bouge tous les mois)</li>
+<li>Structure 3 offres (effet d'ancrage) : Basic / <b>Standard (le choix évident)</b> / Premium avec coaching</li></ul>`},
+{t:"Choisis ta plateforme de vente",b:`
+<table class="settings"><tr><th>Plateforme</th><th>Coût</th><th>Idéal pour</th></tr>
+<tr><td><b>Systeme.io</b></td><td>Plan gratuit réel, 0 % de commission</td><td>Tunnel FR one-shot (recommandé)</td></tr>
+<tr><td><b>Skool</b></td><td>9 $/mois (frais 10 %) ou 99 $/mois (2,9 %)</td><td>Communauté récurrente</td></tr>
+<tr><td><b>Whop</b></td><td>~3 %/vente, pas d'abo</td><td>Marketplace + trafic intégré</td></tr>
+<tr><td><b>Gumroad</b></td><td>10 % + 0,50 $/vente</td><td>Produit unique simple, gère la TVA</td></tr></table>
+<div class="co co-tip"><b>💡 Seuil de bascule Skool</b>Au-delà de ~1 300 $/mois de revenus, passe du plan Hobby (10 % de frais) au plan Pro (2,9 %). Fais le calcul chaque mois.</div>`},
+{t:"L'offre irrésistible",b:`
+<p>Une formation ne se vend pas seule. Elle se vend avec :</p>
+<ul><li>📦 <b>Les workflows ComfyUI clés en main</b> (fichiers JSON prêts à glisser)</li>
+<li>📋 Les <b>templates de carrousels-défis</b> (30 jours pré-écrits)</li>
+<li>⚖️ La <b>checklist légale</b> signable (ton différenciateur)</li>
+<li>🧪 <b>L'étude de cas fil rouge</b> : TON personnage, construit en direct dans la formation — la meilleure preuve possible</li>
+<li>🎁 Bonus : pack de prompts anti-IA + garantie satisfait/remboursé</li></ul>
+<p>Et le pitch final : <i>"Les autres t'apprennent à générer une jolie image. Moi je t'apprends à construire un compte Fanvue qui passe le test des modérateurs, un funnel qui convertit, et un business encore debout après le 2 août 2026."</i></p>`}
+],
+check:["Mon positionnement 'rentable + conforme' est rédigé","Ma page de vente n'affiche AUCUN faux partenariat (formulation légale vérifiée)","Mon prix et mes 3 offres sont définis","Ma plateforme de vente est choisie","Ma page de vente est écrite","Mon étude de cas (mon perso) est documentée"],
+quiz:{q:"Quel est le meilleur argument de différenciation face aux formations concurrentes à 47 $ ?",
+opts:["Un prix encore plus bas","Plus de vidéos","La conformité légale (AI Act, dataset propre) + workflows clés en main : rentable ET conforme","Promettre 10 000 $/mois garantis"],a:2,
+fb:"C'est le trou du marché. Bonus : ne promets JAMAIS de revenus garantis — c'est illégal (pratique commerciale trompeuse) et ça détruit ta crédibilité. Vends la méthode et la conformité, pas du rêve chiffré."}}
+];
+
+/* ================= LIENS PAR MODULE ================= */
+const MLINKS=[
+[["🧩 ComfyUI","https://github.com/comfyanonymous/ComfyUI"],["☁️ RunPod","https://www.runpod.io"],["🎨 Civitai","https://civitai.com"],["⚡ Black Forest Labs","https://bfl.ai"]],
+[["🎨 Civitai (filtre Flux)","https://civitai.com/models"],["🤗 Hugging Face","https://huggingface.co"]],
+[["🪪 PuLID","https://github.com/ToTheBeginning/PuLID"],["🇫🇷 Légifrance (art. 226-8)","https://www.legifrance.gouv.fr"],["🛡️ CNIL","https://www.cnil.fr"]],
+[["🏋️ FluxGym","https://github.com/cocktailpeanut/fluxgym"],["⚙️ Kohya sd-scripts","https://github.com/kohya-ss/sd-scripts"],["🖱️ Pinokio","https://pinokio.computer"]],
+[["🎬 Kling AI","https://app.klingai.com"],["🌀 Wan (Alibaba)","https://github.com/Wan-Video"],["🗣️ InfiniteTalk","https://github.com/MeiGen-AI/InfiniteTalk"],["✂️ CapCut","https://www.capcut.com"]],
+[["📱 TikTok Studio","https://www.tiktok.com/tiktokstudio"],["📊 TikTok for Business","https://www.tiktok.com/business/"]],
+[["💸 Fanvue","https://www.fanvue.com"],["📚 Fanvue AI Hub","https://help.fanvue.com/en/collections/7951079-become-an-ai-creator-on-fanvue"],["⚖️ Guidelines officielles","https://legal.fanvue.com/community-guidelines"],["🎓 Fanvue AI Creator Academy","https://fanvueaicreatoracademy.com"],["🔗 Linktree","https://linktr.ee"]],
+[["🇪🇺 AI Act Explorer","https://artificialintelligenceact.eu"],["🇫🇷 Légifrance","https://www.legifrance.gouv.fr"],["🧾 URSSAF auto-entrepreneur","https://autoentrepreneur.urssaf.fr"],["🏛️ impots.gouv.fr","https://www.impots.gouv.fr"]],
+[["🚀 Systeme.io","https://systeme.io"],["👥 Skool","https://www.skool.com"],["🛒 Whop","https://whop.com"],["📦 Gumroad","https://gumroad.com"]]
+];
+
+/* ================= STATE (en mémoire, session) ================= */
+const state={xp:0,checks:MODS.map(m=>m.check.map(()=>false)),quiz:MODS.map(()=>false),cur:-1};
+const LEVELS=[[0,"Curieux·se"],[100,"Apprenti·e Créateur·rice"],[250,"Générateur·rice"],[450,"Architecte IA"],[700,"Machine à Contenu"],[1000,"BOSS DU GAME 👑"]];
+const XP_CHECK=10, XP_QUIZ=40, XP_MOD=50;
+
+/* ================= RENDER NAV + NODES + BADGES ================= */
+const nav=document.getElementById('nav'), nodesEl=document.getElementById('nodes'), badgesEl=document.getElementById('badges');
+MODS.forEach((m,i)=>{
+  const n=document.createElement('div');n.className='navmod';n.id='nav'+i;
+  n.innerHTML=`<span class="ico">${m.ico}</span><span class="nm">${i+1}. ${m.short}</span><span class="st"></span>`;
+  n.onclick=()=>{openMod(i);closeSide();};nav.appendChild(n);
+
+  const nd=document.createElement('div');nd.className='node';nd.id='node'+i;
+  nd.innerHTML=`${i>0?'<span class="nport in"></span>':''}${i<MODS.length-1?'<span class="nport out"></span>':''}
+  <span class="nbadge">${m.badge.split(' ')[0]}</span>
+  <div class="ntop"><span class="nnum">M${i+1}</span><span class="nico">${m.ico}</span></div>
+  <div class="ntitle">${m.short}</div><div class="ndesc">${m.title}</div>`;
+  nd.onclick=()=>openMod(i);nodesEl.appendChild(nd);
+
+  const b=document.createElement('div');b.className='badge';b.id='badge'+i;b.textContent=m.badge;
+  badgesEl.appendChild(b);
+});
+
+/* ================= XP / LEVELS ================= */
+function levelFor(xp){let cur=LEVELS[0],next=null;for(let i=0;i<LEVELS.length;i++){if(xp>=LEVELS[i][0])cur=LEVELS[i];else{next=LEVELS[i];break;}}return{cur,next};}
+function refreshXP(){
+  const {cur,next}=levelFor(state.xp);
+  document.getElementById('xpval').textContent=state.xp+' XP';
+  document.getElementById('lvlname').textContent=cur[1];
+  if(next){
+    const span=next[0]-cur[0],prog=state.xp-cur[0];
+    document.getElementById('xpbar').style.width=Math.round(prog/span*100)+'%';
+    document.getElementById('xplabel').textContent=(next[0]-state.xp)+' XP avant « '+next[1]+' »';
+  }else{
+    document.getElementById('xpbar').style.width='100%';
+    document.getElementById('xplabel').textContent='Niveau max atteint. Respect. 🫡';
+  }
+}
+function addXP(n,msg){
+  const before=levelFor(state.xp).cur[1];
+  state.xp+=n;refreshXP();
+  const after=levelFor(state.xp).cur[1];
+  toast(msg+' +'+n+' XP'+(after!==before?' · NIVEAU UP → '+after:''));
+}
+
+/* ================= MODULE VIEW ================= */
+function isModDone(i){return state.checks[i].every(Boolean)&&state.quiz[i];}
+function refreshDoneMarks(){
+  MODS.forEach((m,i)=>{
+    const d=isModDone(i);
+    document.getElementById('nav'+i).classList.toggle('done',d);
+    document.getElementById('node'+i).classList.toggle('ndone',d);
+    document.getElementById('badge'+i).classList.toggle('won',d);
+  });
+}
+function goHome(){
+  state.cur=-1;
+  document.getElementById('modview').classList.remove('show');
+  document.getElementById('home').style.display='block';
+  document.querySelectorAll('.navmod').forEach(n=>n.classList.remove('active'));
+  window.scrollTo({top:0});
+}
+function openMod(i){
+  state.cur=i;const m=MODS[i];
+  document.getElementById('home').style.display='none';
+  document.getElementById('modview').classList.add('show');
+  document.querySelectorAll('.navmod').forEach((n,j)=>n.classList.toggle('active',j===i));
+  document.getElementById('mtitle').innerHTML=`<span>${m.ico}</span><span>Module ${i+1} — ${m.title}</span>`;
+  document.getElementById('mpromise').textContent=m.promise;
+
+  /* steps */
+  const st=document.getElementById('msteps');st.innerHTML='';
+  m.steps.forEach((s,j)=>{
+    const d=document.createElement('div');d.className='step'+(j===0?' open':'');
+    d.innerHTML=`<div class="stephead"><span class="stepnum"></span><span class="steptitle">${s.t}</span><span class="chev">▶</span></div><div class="stepbody">${s.b}</div>`;
+    d.querySelector('.stephead').onclick=()=>d.classList.toggle('open');
+    st.appendChild(d);
+  });
+
+  /* checklist */
+  const cz=document.getElementById('mcheckzone');
+  cz.innerHTML=`<h3>✅ Ta mission avant de valider le module</h3><div class="sub">Chaque case cochée = +${XP_CHECK} XP. Module complet (cases + quiz) = badge « ${m.badge} » +${XP_MOD} XP bonus.</div>`;
+  m.check.forEach((c,j)=>{
+    const row=document.createElement('div');row.className='chk'+(state.checks[i][j]?' on':'');
+    row.innerHTML=`<span class="box">✓</span><span class="txt">${c}</span><span class="xp">+${XP_CHECK}</span>`;
+    row.onclick=()=>{
+      const was=isModDone(i);
+      state.checks[i][j]=!state.checks[i][j];
+      row.classList.toggle('on',state.checks[i][j]);
+      if(state.checks[i][j])addXP(XP_CHECK,'Action validée !');else{state.xp=Math.max(0,state.xp-XP_CHECK);refreshXP();}
+      checkModDone(i,was);
+    };
+    cz.appendChild(row);
+  });
+
+  /* quiz */
+  const qz=document.getElementById('mquiz');const q=m.quiz;
+  qz.innerHTML=`<h3>🧠 Quiz éclair</h3><div class="q">${q.q}</div>`;
+  const fb=document.createElement('div');fb.className='qfb';
+  q.opts.forEach((o,j)=>{
+    const b=document.createElement('button');b.className='qopt';b.textContent=o;
+    b.onclick=()=>{
+      if(state.quiz[i])return;
+      if(j===q.a){
+        const was=isModDone(i);
+        b.classList.add('good');state.quiz[i]=true;
+        fb.innerHTML='✅ '+q.fb;fb.classList.add('show');fb.style.color='var(--lime)';
+        addXP(XP_QUIZ,'Quiz réussi !');checkModDone(i,was);
+      }else{
+        b.classList.add('bad');
+        fb.textContent='❌ Pas tout à fait… relis les étapes au-dessus et retente !';
+        fb.classList.add('show');fb.style.color='var(--rose)';
+        setTimeout(()=>{b.classList.remove('bad');fb.classList.remove('show');},1800);
+      }
+    };
+    qz.appendChild(b);
+  });
+  if(state.quiz[i]){qz.querySelectorAll('.qopt')[q.a].classList.add('good');fb.innerHTML='✅ '+q.fb;fb.classList.add('show');fb.style.color='var(--lime)';}
+  qz.appendChild(fb);
+
+  /* liens utiles */
+  const lk=document.getElementById('mlinks');
+  lk.innerHTML='<h3>🔗 Liens utiles du module</h3>'+MLINKS[i].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('');
+
+  /* prev/next */
+  const pb=document.getElementById('prevbtn'),nb=document.getElementById('nextbtn');
+  pb.style.visibility=i===0?'hidden':'visible';
+  pb.onclick=()=>openMod(i-1);
+  if(i===MODS.length-1){nb.textContent='🏁 Retour au pipeline';nb.onclick=goHome;}
+  else{nb.textContent='Module suivant →';nb.onclick=()=>openMod(i+1);}
+  window.scrollTo({top:0});
+}
+function checkModDone(i,was){
+  const now=isModDone(i);
+  if(now&&!was)addXP(XP_MOD,'🏅 Badge débloqué : '+MODS[i].badge+' !');
+  refreshDoneMarks();
+}
+
+/* ================= UTILS ================= */
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastmsg').textContent=msg;
+  t.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function copyIt(btn){
+  const txt=btn.nextElementSibling.textContent;
+  navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copié ✓';setTimeout(()=>btn.textContent='Copier',1500);});
+}
+/* burger */
+const sb=document.getElementById('sidebar'),ov=document.getElementById('overlay');
+document.getElementById('burger').onclick=()=>{sb.classList.add('open');ov.classList.add('show');};
+ov.onclick=closeSide;
+function closeSide(){sb.classList.remove('open');ov.classList.remove('show');}
+
+
+/* ================= TÉLÉCHARGEMENTS ================= */
+const FILES={
+fiche:{n:"fiche-personnage-template.md",t:`# FICHE PERSONNAGE — [PRÉNOM]
+> Règle absolue : personnage 100 % fictif, apparence clairement adulte (vise 21+ visuellement).
+
+## Identité
+- Prénom :
+- Âge (adulte, 21+ à l'apparence) :
+- Ville :
+- Métier affiché :
+- Niche (UNE seule : fitness / lifestyle / mode / gaming / voyage) :
+
+## Physique (pour tes prompts)
+- Cheveux / yeux / signes distinctifs :
+- Style vestimentaire :
+- SEED VERROUILLÉ (l'ADN du perso, à noter comme un mot de passe) :
+
+## Personnalité
+- 3 traits :
+- Sa façon de parler (émojis ? vannes ? posée ?) :
+- Ce qu'elle ne dirait JAMAIS :
+
+## Backstory
+- D'où elle vient :
+- Son objectif affiché ("son défi") :
+- Sa semaine type (lieux, activités → ta matière à contenu) :
+
+## Funnel
+- Plateformes : TikTok / IG / X / Reddit → Linktree → Fanvue
+- Prix d'abonnement visé : 7-15 $
+- Mention IA : activée PARTOUT (bio + posts)
+
+## 20 premières idées de contenu
+1.
+2.
+3.
+(...jusqu'à 20)
+`},
+cal:{n:"calendrier-defi-30-jours.csv",t:(()=>{
+const hooks=["POV : jour {d} de mon défi","Personne ne parle de ça (jour {d})","J'ai testé pendant {d} jours, voilà","Swipe si tu veux la suite (jour {d})","Le secret du jour {d}","Avant/après jour {d}","Top 5 du jour {d}","Ce que j'aurais aimé savoir au jour 1"];
+const fmt=["Carrousel 7 slides","Carrousel 5 slides","Carrousel 10 slides","Vidéo 21-34s","Carrousel avant/après"];
+const cta=["Sauvegarde pour demain","Follow pour le jour suivant","Partage à quelqu'un qui doit voir ça","Commente ton avis","Dis-moi en DM si tu tentes"];
+let out="Jour;Format;Hook (slide 1);CTA (dernière slide);Label IA\n";
+for(let d=1;d<=30;d++){out+=`${d};${fmt[d%fmt.length]};"${hooks[d%hooks.length].replace('{d}',d)}";"${cta[d%cta.length]}";OUI\n`;}
+return out;})()},
+legal:{n:"checklist-legale-2026.md",t:`# CHECKLIST LÉGALE 2026 — INFLUENCEUR IA (France/UE)
+À relire AVANT chaque lancement. Coche tout ou ne publie pas.
+
+## Le personnage
+- [ ] 100 % fictif, né dans mon GPU, aucune ressemblance voulue avec une personne réelle
+- [ ] Apparence clairement adulte (21+ visuel) — le prompt ne prouve RIEN, seul le rendu compte
+- [ ] Zéro code juvénile : pas de baby-face, uniforme scolaire, accessoires enfantins
+
+## Dataset & entraînement
+- [ ] Dataset 100 % auto-généré (images de MON perso)
+- [ ] Aucune image de personne réelle (art. 226-8 : jusqu'à 2 ans / 45 000 € en ligne)
+- [ ] 4K Tokkit = veille concurrentielle UNIQUEMENT (analyser, jamais réutiliser/entraîner)
+
+## Marquage IA
+- [ ] AI Act art. 50 (applicable 2 août 2026) : marquage machine-readable (C2PA/watermark+métadonnées)
+- [ ] TikTok : toggle "Contenu généré par IA" sur chaque post
+- [ ] Fanvue : tag IA en bio + divulgation sur CHAQUE contenu
+- [ ] Contenu sponsorisé : mention "Images virtuelles" visible pendant TOUT le visionnage + "Collaboration commerciale"
+
+## Fisc & statut
+- [ ] Micro-entreprise déclarée (obligatoire dès le 1er euro, 15 jours pour le faire)
+- [ ] URSSAF : cotisations ~24,6 % BNC / ~21,2 % BIC sur le CA
+- [ ] DAC7 : les plateformes transmettent mes revenus au fisc dès 2 000 € ou 30 transactions/an
+- [ ] Je déclare le CA BRUT (avant commission plateforme)
+
+## Ma page de vente (si je vends une formation)
+- [ ] Aucune promesse de revenus garantis
+- [ ] Aucun faux partenariat ("recommandé par X" sans accord signé = art. L121-2 Code conso)
+- [ ] Formulation OK : "aligné sur les guidelines officielles Fanvue"
+
+Date + signature : ______________
+`},
+pack:{n:"pack-reglages-prompts.txt",t:`=== PACK RÉGLAGES & PROMPTS — IA CREATOR LAB ===
+
+--- PROMPT CASSE-IA (début du positif) ---
+amateur photo, shot on iphone, direct flash photography, slight overexposure, imperfect skin, visible skin pores, subtle skin blemishes, film grain
+
+--- NÉGATIF ANTI-FILTRE ---
+smooth skin, poreless, waxy skin, glossy, plastic, overprocessed, HDR, perfect symmetry, beauty filter, instagram filter
+
+--- RÉGLAGES GÉNÉRATION (Flux) ---
+LoRA réalisme (UltraRealPhoto) : 0.8 - 0.95
+CFG / guidance : 1.8 - 2.0
+Steps : 30
+Hires fix 2e passe : denoise 0.4
+Seed : FIXE (note-le !)
+
+--- EMPILAGE LORA ---
+Checkpoint Flux
+  -> LoRA personnage : strength 0.9
+  -> LoRA réalisme  : strength 0.8
+Visage déformé ? baisse le réalisme à 0.7
+Visage pas fidèle ? monte le personnage à 1.0
+
+--- FLUXGYM (dataset 15-25 images) ---
+Base model : flux-dev
+Repeats/image : 10
+Epochs : 12 (sauvegarde tous les 2)
+Learning rate : 1e-4
+Rank/Alpha : 16/16 (ou 32/32)
+VRAM limitée : repeats 5, epochs 8
+Coût RunPod A40 (~0,44 $/h) : ~1,5-2 € la session
+
+--- CAPTION TYPE ---
+[trigger_word], young adult woman, waist-up shot, black hair, soft smile, wearing beige sweater, sitting in a cafe, natural window light, looking at camera
+
+--- ROUTINE CAPCUT ANTI-FLAG ---
+1. Import CapCut (jamais d'upload direct)
+2. Crop 2-5 % + vitesse 0.95x ou 1.05x
+3. Son tendance TikTok
+4. Sous-titres auto
+5. Label "Contenu généré par IA" = ON
+`}
+};
+function dl(k){
+  const f=FILES[k];
+  const blob=new Blob([f.t],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=f.n;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('📥 '+f.n+' téléchargé !');
+}
+
+refreshXP();refreshDoneMarks();
+</script>
+</body>
+</html>
